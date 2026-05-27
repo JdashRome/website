@@ -1,0 +1,86 @@
+<!-- ══ PAGE: PRODUCTS ══ -->
+<div class="page" id="page-products">
+  <section class="section">
+    <h2 class="section-title">Our Products</h2>
+    <p class="section-sub">Skincare essentials</p>
+    <div class="category-filter">
+      <button onclick="filterProducts('all')">All</button>
+      <button onclick="filterProducts('sunscreen')">Sunscreen</button>
+      <button onclick="filterProducts('serum')">Serum</button>
+      <button onclick="filterProducts('cleanser')">Cleanser</button>
+      <button onclick="filterProducts('moisturizer')">Moisturizer</button>
+    </div>
+    <br><br>
+    <div class="products-grid" id="all-products"></div>
+  </section>
+  <footer>
+    <div class="footer-logo">Glowessence</div>
+    <p class="footer-copy">© 2026 Glowessence Philippines. All Rights Reserved. Stores Specialists, Inc.</p>
+  </footer>
+</div>
+
+<!-- ══ PAGE: PRODUCT DETAIL ══ -->
+<div class="page" id="page-detail">
+  <div class="product-detail">
+    <button class="back-btn" onclick="goBackFromDetail()">← Back</button>
+    <div class="product-detail-inner">
+      <div class="product-detail-img" id="detail-img">🧴</div>
+      <div class="product-detail-info">
+        <h2 id="detail-name"></h2>
+        <div class="stars" id="detail-stars"></div>
+        <div style="font-size:12px;color:#aaa;" id="detail-ratings-sold"></div>
+        <div class="price-row">
+          <span class="price-big" id="detail-price"></span>
+          <span class="price-orig" id="detail-orig"></span>
+        </div>
+        <div class="guarantee">✓ Guaranteed to get within 3–5 business days</div>
+        <div class="qty-row">
+          <span>Quantity</span>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(-1)">−</button>
+            <input type="number" id="qty-input" value="1" min="1">
+            <button onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn btn-outline" onclick="addToCart()">ADD TO CART</button>
+          <button class="btn btn-pink" onclick="buyNow()">BUY NOW</button>
+        </div>
+        <div class="share-row">
+          <span>SHARE</span>
+          <span class="share-icon">f</span>
+          <span class="share-icon">&#9675;</span>
+          <span class="share-icon">&#128279;</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-desc-section">
+      <h3>Product Description</h3>
+      <p id="detail-desc"></p>
+    </div>
+    <div class="ratings-section product-desc-section" style="margin-top:24px;">
+      <h3>Product Ratings</h3>
+      <div class="rating-overview">
+        <div class="rating-big" id="detail-rating-num"></div>
+        <div>
+          <div class="rating-stars" id="detail-rating-stars"></div>
+          <div style="font-size:12px;color:#aaa;">out of 5</div>
+        </div>
+      </div>
+      <div id="reviews-container"></div>
+      <div class="pagination">
+        <button class="page-btn">‹</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">4</button>
+        <button class="page-btn">5</button>
+        <button class="page-btn">›</button>
+      </div>
+    </div>
+    <div class="also-like">
+      <h2 class="section-title" style="text-align:left;font-size:24px;margin-bottom:8px;">You May Also Like:</h2>
+      <div class="products-grid" id="also-like-products" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));"></div>
+    </div>
+  </div>
+</div>

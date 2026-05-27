@@ -1,0 +1,92 @@
+/* ══════════════════════════════════════
+   ORDERS.CSS
+   My Orders page styles
+   ══════════════════════════════════════ */
+
+/* ── ORDERS LAYOUT ── */
+.orders-container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+/* ── ORDER CARD ── */
+.order-card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(201,125,154,.1);
+}
+
+/* ── ORDER HEADER ── */
+.order-header {
+  background: var(--light-pink);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.order-header .shop-name {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.to-pay { color: var(--mauve); font-size: 14px; font-weight: 500; }
+
+/* ── ORDER BODY ── */
+.order-body {
+  padding: 24px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.order-img { font-size: 48px; }
+.order-info { flex: 1; }
+.order-name { font-weight: 500; margin-bottom: 4px; }
+.order-qty { font-size: 13px; color: #aaa; }
+.order-price-row { text-align: right; }
+.order-item-price { color: var(--mauve); font-weight: 600; }
+
+/* ── ORDER FOOTER ── */
+.order-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--pale);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+.order-total-label { font-size: 14px; }
+.order-total-amount { font-size: 20px; font-weight: 700; color: var(--mauve); }
+.contact-seller-btn {
+  padding: 10px 24px;
+  border: 2px solid var(--pink);
+  background: none;
+  border-radius: 8px;
+  color: var(--mauve);
+  font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .2s;
+}
+.contact-seller-btn:hover { background: var(--pink); color: var(--white); }
+
+/* ── ORDER ADDRESS ── */
+.order-address{
+  font-size:12px;
+  color:#6b4050;
+  background:#fdf0f4;
+  border-radius:8px;
+  padding:8px 12px;
+  margin-top:10px;
+  line-height:1.7;
+  border-left:3px solid #e8a0b4;
+}
+.order-address strong{
+  display:block;
+  font-size:11px;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+  color:#c97d9a;
+  margin-bottom:2px;
+}

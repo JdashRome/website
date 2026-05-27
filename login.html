@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login – Glowessence</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#e780ab;
+  --mauve:#c97d9a;
+  --light-pink:#f5c6d8;
+  --pale:#fdf0f4;
+  --white:#ffffff;
+  --text:#2a1a20;
+  --dark:#2a1a20;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'DM Sans', sans-serif;
+  background:linear-gradient(135deg,#f5c6d8,#e8a0b4,#c97d9a);
+  padding:20px;
+}
+
+/* ── CARD ── */
+.card{
+  background:var(--white);
+  width:100%;
+  max-width:420px;
+  padding:48px 40px 40px;
+  border-radius:20px;
+  box-shadow:0 20px 60px rgba(42,26,32,.25);
+  position:relative;
+}
+
+/* ── LOGO ── */
+.brand{
+  text-align:center;
+  margin-bottom:32px;
+}
+.brand-circle{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--pink);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;color:var(--white);
+  margin-bottom:10px;
+}
+.brand h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:300;
+  color:var(--mauve);letter-spacing:2px;
+}
+
+/* ── TABS ── */
+.tabs{
+  display:flex;border-radius:10px;
+  background:var(--pale);
+  padding:4px;margin-bottom:28px;
+}
+.tab-btn{
+  flex:1;padding:10px;border:none;
+  background:transparent;border-radius:8px;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:500;
+  color:#a07080;cursor:pointer;
+  transition:.2s;
+}
+.tab-btn.active{
+  background:var(--white);
+  color:var(--mauve);
+  box-shadow:0 2px 8px rgba(201,125,154,.2);
+}
+
+/* ── FORM PANELS ── */
+.panel{display:none;}
+.panel.active{display:block;}
+
+/* ── LABELS ── */
+label{
+  display:block;
+  font-size:12px;font-weight:500;
+  color:var(--text);
+  letter-spacing:.8px;text-transform:uppercase;
+  margin-bottom:6px;margin-top:18px;
+}
+label:first-of-type{margin-top:0;}
+
+/* ── INPUTS ── */
+input[type=text],
+input[type=password],
+input[type=email]{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1.5px solid #f0d8e4;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;color:var(--text);
+  outline:none;transition:.2s;
+  background:var(--pale);
+}
+input:focus{
+  border-color:var(--pink);
+  background:var(--white);
+  box-shadow:0 0 0 3px rgba(231,128,171,.15);
+}
+
+/* ── BUTTONS ── */
+.btn-main{
+  width:100%;margin-top:24px;
+  padding:13px;border:none;border-radius:10px;
+  background:var(--pink);color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:500;letter-spacing:.5px;
+  cursor:pointer;transition:.2s;
+}
+.btn-main:hover{background:var(--mauve);}
+.btn-main:disabled{background:#ddd;cursor:not-allowed;}
+
+.btn-cancel{
+  width:100%;margin-top:10px;
+  padding:11px;border:1.5px solid #f0d8e4;
+  border-radius:10px;background:transparent;
+  color:#a07080;font-family:'DM Sans',sans-serif;
+  font-size:13px;cursor:pointer;transition:.2s;
+}
+.btn-cancel:hover{border-color:var(--pink);color:var(--mauve);}
+
+/* ── MESSAGE ── */
+.msg{
+  margin-top:12px;text-align:center;
+  font-size:13px;border-radius:8px;
+  padding:8px 12px;display:none;
+}
+.msg.error{display:block;color:#c0392b;background:#fdecea;}
+.msg.success{display:block;color:#1a7a4a;background:#e6f7ef;}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <!-- BRAND -->
+  <div class="brand">
+    <div class="brand-circle">G</div>
+    <h1>Glowessence</h1>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+    <button class="tab-btn" onclick="switchTab('register')">Create Account</button>
+  </div>
+
+  <!-- ── LOGIN PANEL ── -->
+  <div class="panel active" id="panel-login">
+    <label for="l-user">Username</label>
+    <input type="text" id="l-user" placeholder="Enter your username">
+
+    <label for="l-pass">Password</label>
+    <input type="password" id="l-pass" placeholder="Enter your password">
+
+    <div class="msg" id="l-msg"></div>
+
+    <button class="btn-main" id="l-btn" onclick="doLogin()">Login</button>
+    <button class="btn-cancel" onclick="goHome()">← Back to Home</button>
+  </div>
+
+  <!-- ── REGISTER PANEL ── -->
+  <div class="panel" id="panel-register">
+    <label for="r-name">Full Name</label>
+    <input type="text" id="r-name" placeholder="Your full name">
+
+    <label for="r-user">Username</label>
+    <input type="text" id="r-user" placeholder="Choose a username">
+
+    <label for="r-email">Email</label>
+    <input type="email" id="r-email" placeholder="your@email.com">
+
+    <label for="r-pass">Password</label>
+    <input type="password" id="r-pass" placeholder="At least 6 characters">
+
+    <label for="r-confirm">Confirm Password</label>
+    <input type="password" id="r-confirm" placeholder="Repeat password">
+
+    <div class="msg" id="r-msg"></div>
+
+    <button class="btn-main" onclick="doRegister()">Create Account</button>
+    <button class="btn-cancel" onclick="goHome()">← Back to Home</button>
+  </div>
+</div>
+
+<script>
+/* ── TAB SWITCH ── */
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+    b.classList.toggle('active', (i===0 && tab==='login')||(i===1 && tab==='register'));
+  });
+  document.getElementById('panel-login').classList.toggle('active', tab==='login');
+  document.getElementById('panel-register').classList.toggle('active', tab==='register');
+  clearMsgs();
+}
+
+function clearMsgs(){
+  ['l-msg','r-msg'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.className='msg'; el.textContent='';
+  });
+}
+
+function showMsg(id, text, type){
+  const el=document.getElementById(id);
+  el.textContent=text;
+  el.className='msg '+type;
+}
+
+/* ── LOGIN ── */
+function doLogin(){
+  const user = document.getElementById('l-user').value.trim();
+  const pass = document.getElementById('l-pass').value;
+
+  if(!user||!pass){ showMsg('l-msg','Please fill in all fields.','error'); return; }
+
+  // Check registered accounts
+  const accounts = JSON.parse(localStorage.getItem('glow_accounts')||'[]');
+  const found = accounts.find(a => a.username===user && a.password===pass);
+
+  if(found){
+    localStorage.setItem('loggedIn','true');
+    localStorage.setItem('currentUser', JSON.stringify(found));
+    window.location.href='main.html';
+    return;
+  }
+
+  // Legacy hardcoded account (keep backward compat)
+  if(user==='user123' && pass==='676767'){
+    localStorage.setItem('loggedIn','true');
+    localStorage.setItem('currentUser', JSON.stringify({username:'user123', name:'User', email:''}));
+    window.location.href='main.html';
+    return;
+  }
+
+  showMsg('l-msg','Invalid username or password.','error');
+}
+
+/* ── REGISTER ── */
+function doRegister(){
+  const name    = document.getElementById('r-name').value.trim();
+  const user    = document.getElementById('r-user').value.trim();
+  const email   = document.getElementById('r-email').value.trim();
+  const pass    = document.getElementById('r-pass').value;
+  const confirm = document.getElementById('r-confirm').value;
+
+  if(!name||!user||!email||!pass||!confirm){
+    showMsg('r-msg','Please fill in all fields.','error'); return;
+  }
+  if(pass.length < 6){
+    showMsg('r-msg','Password must be at least 6 characters.','error'); return;
+  }
+  if(pass !== confirm){
+    showMsg('r-msg','Passwords do not match.','error'); return;
+  }
+
+  const accounts = JSON.parse(localStorage.getItem('glow_accounts')||'[]');
+  if(accounts.find(a => a.username===user)){
+    showMsg('r-msg','Username already taken. Choose another.','error'); return;
+  }
+
+  accounts.push({name, username:user, email, password:pass});
+  localStorage.setItem('glow_accounts', JSON.stringify(accounts));
+
+  showMsg('r-msg','Account created! You can now log in. ✓','success');
+  setTimeout(()=>switchTab('login'), 1800);
+}
+
+/* ── ENTER KEY ── */
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter'){
+    if(document.getElementById('panel-login').classList.contains('active')) doLogin();
+    else doRegister();
+  }
+});
+
+function goHome(){ window.location.href='index.html'; }
+</script>
+</body>
+</html>

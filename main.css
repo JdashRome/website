@@ -1,0 +1,55 @@
+/* ===== JOPTIONPANE STYLE DIALOG ===== */
+
+.dialog{
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.45);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  visibility:hidden;
+  opacity:0;
+  transition:0.3s;
+  z-index:9999;
+}
+
+.dialog.show{
+  visibility:visible;
+  opacity:1;
+}
+
+.dialog-box{
+  background:#fff;
+  padding:25px;
+  border-radius:12px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  font-family:Arial, sans-serif;
+}
+
+.dialog-box h3{
+  margin-bottom:10px;
+}
+
+.dialog-box p{
+  font-size:14px;
+  color:#333;
+}
+
+.dialog-box button{
+  margin-top:15px;
+  padding:8px 18px;
+  border:none;
+  background:#ff4d8d;
+  color:#fff;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.dialog-box button:hover{
+  background:#e63b78;
+}

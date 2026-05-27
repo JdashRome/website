@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glowessence Philippines</title>
+
+  <!-- ── STYLESHEETS ── -->
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="products.css">
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="orders.css">
+  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="main.css">
+
+  <style>
+    /* ── PROFILE NAV ICON ── */
+    .profile-nav-wrap { position:relative; margin-left:8px; }
+    .profile-nav-icon {
+      width:34px; height:34px; border-radius:50%;
+      background:rgba(255,255,255,.25); border:2px solid rgba(255,255,255,.7);
+      display:flex; align-items:center; justify-content:center;
+      font-size:14px; font-weight:600; color:#fff; cursor:pointer;
+      transition:.2s; user-select:none; font-family:'DM Sans',sans-serif;
+    }
+    .profile-nav-icon:hover { background:rgba(255,255,255,.4); }
+    .profile-dropdown {
+      display:none; position:absolute; right:0; top:calc(100% + 10px);
+      background:#fff; border-radius:14px; padding:16px 20px; min-width:200px;
+      box-shadow:0 8px 32px rgba(42,26,32,.18); z-index:200;
+      animation:fadeDown .18s ease;
+    }
+    .profile-dropdown.open { display:block; }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-8px);} to{opacity:1;transform:translateY(0);} }
+    .profile-dropdown-name  { font-weight:600; font-size:15px; color:#2a1a20; margin-bottom:2px; }
+    .profile-dropdown-email { font-size:12px; color:#a07080; margin-bottom:2px; word-break:break-all; }
+    .profile-logout-btn {
+      width:100%; padding:9px 14px; border:1.5px solid #f0d8e4; border-radius:8px;
+      background:transparent; color:#c97d9a; font-family:'DM Sans',sans-serif;
+      font-size:13px; font-weight:500; cursor:pointer; transition:.2s; text-align:left;
+    }
+    .profile-logout-btn:hover { background:#fdf0f4; color:#a0405a; }
+
+    /* ── ADDRESS MODAL ── */
+    .addr-overlay { display:none; position:fixed; inset:0; background:rgba(42,26,32,.45); z-index:1000; align-items:center; justify-content:center; }
+    .addr-overlay.open { display:flex; }
+    .addr-box { background:#fff; border-radius:20px; padding:36px 32px; width:100%; max-width:460px; box-shadow:0 20px 60px rgba(42,26,32,.25); max-height:90vh; overflow-y:auto; animation:fadeDown .2s ease; }
+    .addr-title  { font-family:'Cormorant Garamond',serif; font-size:24px; color:#c97d9a; margin-bottom:6px; font-weight:400; }
+    .addr-sub    { font-size:13px; color:#a07080; margin-bottom:20px; line-height:1.5; }
+    .addr-label  { display:block; font-size:11px; font-weight:600; letter-spacing:.8px; text-transform:uppercase; color:#2a1a20; margin-top:14px; margin-bottom:5px; }
+    .addr-input  { width:100%; padding:11px 14px; border:1.5px solid #f0d8e4; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:14px; color:#2a1a20; background:#fdf0f4; outline:none; transition:.2s; }
+    .addr-input:focus { border-color:#e8a0b4; background:#fff; box-shadow:0 0 0 3px rgba(232,160,180,.15); }
+    .addr-msg    { font-size:13px; color:#c0392b; margin-top:10px; display:none; }
+    .addr-msg.show { display:block; }
+    .addr-actions { display:flex; gap:12px; margin-top:24px; }
+    .addr-cancel  { flex:1; padding:11px; border:1.5px solid #f0d8e4; border-radius:10px; background:transparent; color:#a07080; font-family:'DM Sans',sans-serif; font-size:13px; cursor:pointer; transition:.2s; }
+    .addr-cancel:hover { border-color:#e8a0b4; color:#c97d9a; }
+    .addr-confirm { flex:2; padding:11px; border:none; border-radius:10px; background:#e8a0b4; color:#fff; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; cursor:pointer; transition:.2s; }
+    .addr-confirm:hover { background:#c97d9a; }
+
+    /* ── READABILITY ── */
+    .product-name        { font-size:14px; font-weight:600; color:#2a1a20; margin-bottom:5px; line-height:1.4; }
+    .product-brand       { font-size:12px; color:#c97d9a; margin-bottom:6px; font-weight:500; }
+    .product-price       { font-size:17px; font-weight:700; color:#c97d9a; }
+    .product-detail-info h2 { font-size:22px; line-height:1.35; color:#2a1a20; font-weight:500; }
+    .product-desc-section p { font-size:14px; line-height:1.85; color:#3a2030; }
+    .review-text         { font-size:13px; line-height:1.75; color:#3a2030; }
+    .reviewer            { font-weight:600; font-size:14px; color:#2a1a20; }
+    .order-name          { font-weight:600; font-size:15px; color:#2a1a20; }
+    .cart-item-name      { font-weight:600; font-size:14px; color:#2a1a20; margin-bottom:4px; }
+    .team-name           { font-weight:600; font-size:15px; color:#2a1a20; margin-bottom:4px; }
+    .team-role           { font-size:12px; color:#c97d9a; font-weight:500; }
+    .profile-bio         { font-size:14px; line-height:1.8; color:#fff; }
+    .profile-info-text h2 { font-size:26px; color:#fff; font-weight:600; }
+    .section-title       { font-size:36px; color:#c97d9a; font-weight:300; }
+    .cart-title          { font-size:32px; color:#c97d9a; }
+    .guarantee           { font-size:13px; color:#16a34a; font-weight:500; }
+    .price-big           { font-size:28px; font-weight:700; color:#c97d9a; }
+    .price-orig          { font-size:15px; color:#9ca3af; text-decoration:line-through; }
+  </style>
+</head>
+<body>
+
+<!-- ══ LOGIN REQUIRED DIALOG ══ -->
+<div id="dialog" class="dialog">
+  <div class="dialog-box">
+    <h3>Login Required</h3>
+    <p id="dialog-message">You need to login first</p>
+    <button onclick="closeDialog()">OK</button>
+  </div>
+</div>
+
+<!-- ══ NAVIGATION ══ -->
+<nav>
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-circle">G</div>
+    <span class="logo-text">Glowessence</span>
+  </div>
+  <a onclick="showPage('home')"     id="nav-home"     class="active">Home</a>
+  <a onclick="showPage('products')" id="nav-products">Product</a>
+  <a onclick="showPage('orders')"   id="nav-orders">Orders</a>
+  <a onclick="showPage('cart')"     id="nav-cart">Cart</a>
+  <a onclick="showPage('about')"    id="nav-about">About Us</a>
+  <div class="profile-nav-wrap" id="profile-nav-wrap">
+    <div class="profile-nav-icon" onclick="toggleProfileMenu()" title="My Account">
+      <span id="profile-nav-initial">U</span>
+    </div>
+    <div class="profile-dropdown" id="profile-dropdown">
+      <div class="profile-dropdown-name"  id="profile-dropdown-name">User</div>
+      <div class="profile-dropdown-email" id="profile-dropdown-email"></div>
+      <hr style="border:none;border-top:1px solid #f0d8e4;margin:10px 0;">
+      <button class="profile-logout-btn" onclick="doLogout()">🚪 Log Out</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast"></div>
+
+<!-- ══ PAGE: HOME ══ (home.html) -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="carousel">
+      <div class="carousel-slide active">
+        <div class="hero-content">
+          <h1>Glow From<br><em>Within</em></h1>
+          <p>Premium Skincare · Philippines</p>
+          <button class="btn btn-white" onclick="showPage('products')">Shop Now</button>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div class="hero-content">
+          <h1>Sun Protection<br><em>Perfected</em></h1>
+          <p>SPF50 · Whitening · All Skin Types</p>
+          <button class="btn btn-white" onclick="showPage('products')">Explore</button>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div class="hero-content">
+          <h1>Feel Confident<br><em>Every Day</em></h1>
+          <p>Trusted by Thousands</p>
+          <button class="btn btn-white" onclick="showPage('products')">Discover</button>
+        </div>
+      </div>
+      <button class="carousel-btn prev" onclick="moveSlide(-1)">&#8249;</button>
+      <button class="carousel-btn next" onclick="moveSlide(1)">&#8250;</button>
+      <div class="carousel-dots">
+        <div class="dot active" onclick="goToSlide(0)"></div>
+        <div class="dot" onclick="goToSlide(1)"></div>
+        <div class="dot" onclick="goToSlide(2)"></div>
+      </div>
+    </div>
+  </div>
+  <section class="section">
+    <h2 class="section-title">Featured Products</h2>
+    <p class="section-sub">Curated for your glow</p>
+    <div class="products-grid" id="home-products"></div>
+  </section>
+  <footer>
+    <div class="footer-logo">Glowessence</div>
+    <div class="footer-contact">
+      <strong>Contact</strong>
+      glowessence@gmail.com.ph<br>(02) 6767 911
+    </div>
+    <div class="social-icons">
+      <a class="social-icon" title="Facebook">f</a>
+      <a class="social-icon" title="Instagram">&#9675;</a>
+      <a class="social-icon" title="TikTok">♪</a>
+    </div>
+    <p class="footer-copy">© 2026 Glowessence Philippines. All Rights Reserved. Stores Specialists, Inc.</p>
+  </footer>
+</div>
+
+<!-- ══ PAGE: PRODUCTS ══ (products.html) -->
+<div class="page" id="page-products">
+  <section class="section">
+    <h2 class="section-title">Our Products</h2>
+    <p class="section-sub">Skincare essentials</p>
+    <div class="category-filter">
+      <button onclick="filterProducts('all')">All</button>
+      <button onclick="filterProducts('sunscreen')">Sunscreen</button>
+      <button onclick="filterProducts('serum')">Serum</button>
+      <button onclick="filterProducts('cleanser')">Cleanser</button>
+      <button onclick="filterProducts('moisturizer')">Moisturizer</button>
+    </div><br><br>
+    <div class="products-grid" id="all-products"></div>
+  </section>
+  <footer>
+    <div class="footer-logo">Glowessence</div>
+    <p class="footer-copy">© 2026 Glowessence Philippines. All Rights Reserved. Stores Specialists, Inc.</p>
+  </footer>
+</div>
+
+<!-- ══ PAGE: PRODUCT DETAIL ══ (products.html) -->
+<div class="page" id="page-detail">
+  <div class="product-detail">
+    <button class="back-btn" onclick="goBackFromDetail()">← Back</button>
+    <div class="product-detail-inner">
+      <div class="product-detail-img" id="detail-img">🧴</div>
+      <div class="product-detail-info">
+        <h2 id="detail-name"></h2>
+        <div class="stars" id="detail-stars"></div>
+        <div style="font-size:12px;color:#aaa;" id="detail-ratings-sold"></div>
+        <div class="price-row">
+          <span class="price-big" id="detail-price"></span>
+          <span class="price-orig" id="detail-orig"></span>
+        </div>
+        <div class="guarantee">✓ Guaranteed to get within 3–5 business days</div>
+        <div class="qty-row">
+          <span>Quantity</span>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(-1)">−</button>
+            <input type="number" id="qty-input" value="1" min="1">
+            <button onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn btn-outline" onclick="addToCart()">ADD TO CART</button>
+          <button class="btn btn-pink"    onclick="buyNow()">BUY NOW</button>
+        </div>
+        <div class="share-row">
+          <span>SHARE</span>
+          <span class="share-icon">f</span>
+          <span class="share-icon">&#9675;</span>
+          <span class="share-icon">&#128279;</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-desc-section">
+      <h3>Product Description</h3>
+      <p id="detail-desc"></p>
+    </div>
+    <div class="ratings-section product-desc-section" style="margin-top:24px;">
+      <h3>Product Ratings</h3>
+      <div class="rating-overview">
+        <div class="rating-big" id="detail-rating-num"></div>
+        <div>
+          <div class="rating-stars" id="detail-rating-stars"></div>
+          <div style="font-size:12px;color:#aaa;">out of 5</div>
+        </div>
+      </div>
+      <div id="reviews-container"></div>
+      <div class="pagination">
+        <button class="page-btn">‹</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">4</button>
+        <button class="page-btn">5</button>
+        <button class="page-btn">›</button>
+      </div>
+    </div>
+    <div class="also-like">
+      <h2 class="section-title" style="text-align:left;font-size:24px;margin-bottom:8px;">You May Also Like:</h2>
+      <div class="products-grid" id="also-like-products" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: CART ══ (cart.html) -->
+<div class="page" id="page-cart">
+  <div class="cart-container">
+    <h2 class="cart-title">Shopping Cart</h2>
+    <div id="cart-items-container" class="cart-items"></div>
+    <div id="cart-footer" class="cart-footer" style="display:none;">
+      <div class="select-all-row">
+        <input type="checkbox" id="select-all" onchange="selectAll(this)">
+        <label for="select-all">Select All (<span id="cart-count">0</span>)</label>
+      </div>
+      <div class="cart-total">
+        Total Item (<span id="selected-count">0</span>) &nbsp;
+        <strong id="cart-total-price">₱0</strong>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">CHECKOUT</button>
+    </div>
+    <div class="also-like" style="margin-top:40px;">
+      <h2 class="section-title" style="text-align:left;font-size:24px;margin-bottom:8px;">You May Also Like:</h2>
+      <div class="products-grid" id="cart-also-like" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));"></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">Glowessence</div>
+    <p class="footer-copy">© 2026 Glowessence Philippines. All Rights Reserved. Stores Specialists, Inc.</p>
+  </footer>
+</div>
+
+<!-- ══ PAGE: ORDERS ══ (orders.html) -->
+<div class="page" id="page-orders">
+  <div class="orders-container">
+    <h2 class="section-title" style="margin-bottom:32px;">My Orders</h2>
+    <div id="orders-container"></div>
+    <div class="also-like" style="margin-top:40px;">
+      <h2 class="section-title" style="text-align:left;font-size:24px;margin-bottom:8px;">You May Also Like:</h2>
+      <div class="products-grid" id="orders-also-like" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));"></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">Glowessence</div>
+    <p class="footer-copy">© 2026 Glowessence Philippines. All Rights Reserved. Stores Specialists, Inc.</p>
+  </footer>
+</div>
+
+<!-- ══ PAGE: ABOUT US ══ (about.html) -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-content">
+      <h2>Our Team</h2>
+      <p>A collective of designers, analysts, and developers united by a commitment to building beautiful, functional skincare experiences.</p>
+    </div>
+  </div>
+  <div class="team-section">
+    <h2 class="section-title">Meet the People Behind Glowessence</h2>
+    <div class="team-grid" id="team-grid"></div>
+  </div>
+  <footer>
+    <div class="footer-logo">Glowessence</div>
+    <p class="footer-copy">© 2026 Glowessence Philippines. All Rights Reserved. Stores Specialists, Inc.</p>
+  </footer>
+</div>
+
+<!-- ══ PAGE: PROFILE ══ (about.html) -->
+<div class="page" id="page-profile">
+  <div class="profile-container">
+    <button class="back-btn" onclick="showPage('about')">← Back to Team</button>
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="profile-avatar" id="profile-avatar"></div>
+        <div class="profile-info-text">
+          <h2 id="profile-name"></h2>
+          <div class="role" id="profile-role"></div>
+          <p class="profile-bio" id="profile-bio"></p>
+          <div class="expertise-label">Expertise</div>
+          <div class="expertise-tags" id="profile-tags"></div>
+          <div class="role-in-project">
+            <div class="expertise-label">Role in the Project</div>
+            <p id="profile-project-role"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="other-members-section">
+      <h3>Other Team Members</h3>
+      <div class="other-members-grid" id="other-members"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADDRESS MODAL ══ -->
+<div id="address-modal" class="addr-overlay">
+  <div class="addr-box">
+    <h3 class="addr-title">📦 Delivery Address</h3>
+    <p class="addr-sub">Please enter your shipping details before placing your order.</p>
+    <label class="addr-label">Full Name</label>
+    <input class="addr-input" type="text" id="addr-name"     placeholder="e.g. Maria Santos">
+    <label class="addr-label">Phone Number</label>
+    <input class="addr-input" type="text" id="addr-phone"    placeholder="e.g. 09XX XXX XXXX">
+    <label class="addr-label">Street / Barangay</label>
+    <input class="addr-input" type="text" id="addr-street"   placeholder="e.g. 123 Rizal St., Brgy. Poblacion">
+    <label class="addr-label">City / Municipality</label>
+    <input class="addr-input" type="text" id="addr-city"     placeholder="e.g. Manila">
+    <label class="addr-label">Province</label>
+    <input class="addr-input" type="text" id="addr-province" placeholder="e.g. Metro Manila">
+    <label class="addr-label">ZIP Code</label>
+    <input class="addr-input" type="text" id="addr-zip"      placeholder="e.g. 1000">
+    <div class="addr-msg" id="addr-msg"></div>
+    <div class="addr-actions">
+      <button class="addr-cancel"  onclick="closeAddressModal()">Cancel</button>
+      <button class="addr-confirm" onclick="confirmAddress()">Confirm Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ JAVASCRIPT — load order matters! ══ -->
+<script src="app.js"></script>       <!-- shared data & utilities -->
+<script src="home.js"></script>      <!-- carousel & home products -->
+<script src="products.js"></script>  <!-- product list, filter, detail -->
+<script src="cart.js"></script>      <!-- cart logic -->
+<script src="orders.js"></script>    <!-- orders rendering -->
+<script src="about.js"></script>     <!-- team & profile -->
+
+<script>
+// ── ADDRESS MODAL ──
+let _addrCallback = null;
+
+function openAddressModal(callback) {
+  _addrCallback = callback;
+  const modal = document.getElementById('address-modal');
+  if (!modal) { alert('Address form is unavailable. Please refresh the page.'); return; }
+  const msg = document.getElementById('addr-msg');
+  if (msg) { msg.classList.remove('show'); msg.textContent = ''; }
+  modal.classList.add('open');
+  setTimeout(() => { const f = document.getElementById('addr-name'); if (f) f.focus(); }, 100);
+}
+function closeAddressModal() {
+  const modal = document.getElementById('address-modal');
+  if (modal) modal.classList.remove('open');
+  _addrCallback = null;
+}
+function confirmAddress() {
+  const ids  = ['addr-name','addr-phone','addr-street','addr-city','addr-province','addr-zip'];
+  const vals = ids.map(id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; });
+  if (vals.some(v => !v)) {
+    const msg = document.getElementById('addr-msg');
+    if (msg) { msg.textContent = 'Please fill in all address fields.'; msg.classList.add('show'); }
+    return;
+  }
+  const address  = { name:vals[0], phone:vals[1], street:vals[2], city:vals[3], province:vals[4], zip:vals[5] };
+  const callback = _addrCallback;
+  closeAddressModal();
+  if (typeof callback === 'function') callback(address);
+  ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+}
+
+// ── PROFILE DROPDOWN ──
+(function initProfile() {
+  const raw = localStorage.getItem('currentUser');
+  if (!raw) return;
+  const user = JSON.parse(raw);
+  const initial = (user.name || user.username || 'U')[0].toUpperCase();
+  document.getElementById('profile-nav-initial').textContent  = initial;
+  document.getElementById('profile-dropdown-name').textContent  = user.name || user.username;
+  document.getElementById('profile-dropdown-email').textContent = user.email || '';
+})();
+
+function toggleProfileMenu() {
+  document.getElementById('profile-dropdown').classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  const wrap = document.getElementById('profile-nav-wrap');
+  if (wrap && !wrap.contains(e.target))
+    document.getElementById('profile-dropdown').classList.remove('open');
+});
+function doLogout() {
+  localStorage.removeItem('loggedIn');
+  localStorage.removeItem('currentUser');
+  window.location.href = 'index.html';
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => renderHomeProducts());
+</script>
+</body>
+</html>
